@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>AJAX</title>
+
+</head>
+
+<body>
+
+	<h2>우리반 학생</h2>
+    <div class="wrap"></div>
+
+	 <script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-3.7.1.min.js"></script>
+
+    <script>
+        $.ajax({
+            url: "./class.json",
+            dataType: 'json'
+        })
+            .done(function (students) {
+                // console.log(students);
+                if(students.length > 0) {
+                    const table = $('<table border="1">')
+                    
+                    for(let student of students){
+                        let id = student.id
+                        let name = student.name
+                        let gender = student.gender
+                        let addr = student.addr
+
+                        let row = $('<tr>').append(
+                            $('<td>').text(id),
+                            $('<td>').text(name),
+                            $('<td>').text(gender),
+                            $('<td>').text(addr)
+                        )
+
+                        table.append(row)
+                    }
+
+                    $('.wrap').append(table)
+                }
+            });
+    </script>
+    
+</body>
+
+</html>
